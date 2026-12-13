@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-// Temporary version (see Item.java)
+// Customer class. Keeps their contact details and the jobs they have brought in.
 public class Customer {
     private final String name;
     private final String phone;
@@ -11,8 +11,8 @@ public class Customer {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Name is required");
         }
-        if (phone == null || phone.isBlank()) {
-            throw new IllegalArgumentException("Phone is required");
+        if (phone == null || !phone.trim().matches("\\+?[0-9 ]{6,15}")) {
+            throw new IllegalArgumentException("Phone must be 6 to 15 digits, for example 0691234567");
         }
         this.name = name.trim();
         this.phone = phone.trim();
@@ -29,5 +29,10 @@ public class Customer {
             throw new IllegalArgumentException("Job is required");
         }
         jobs.add(job);
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + phone + ")";
     }
 }
