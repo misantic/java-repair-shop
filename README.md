@@ -19,7 +19,7 @@ java -cp out Main
 
 | Option | What it does |
 |--------|--------------|
-| 1 | Take in an item: creates a job, gives an estimate and assigns a technician |
+| 1 | Take in an item: creates a job, gives an estimate and assigns a technician (for a phone screen repair it also asks the screen size) |
 | 2 | Assign or reassign a job to a technician (a technician refuses a sixth open job) |
 | 3 | Mark a job as finished |
 | 4 | Collect and pay (only possible when the job is finished) |
@@ -35,10 +35,16 @@ Wrong input, such as a letter where a number belongs, shows a message instead of
 
 ## Classes
 
-- **Item** (abstract) with **Phone**, **Laptop** and **Tablet**: each works out its own `estimate()`.
-- **Urgency** (enum): NORMAL, EXPRESS, SAME_DAY, each with a price factor and days until ready.
-- **Customer**: contact details and the jobs they have brought in.
-- **Technician**: keeps open jobs and refuses a new one when they already have five.
+- **Item** (abstract) with **Phone**, **Laptop** and **Tablet**: each works out its own `estimate()`
+  and gives its own `getTypeName()`.
+  - **Phone**: a screen repair costs more on a screen of 6.5 inches or more. The screen size is
+    only needed for a screen repair.
+  - **Laptop**: every repair adds a data backup fee; a screen repair costs extra.
+  - **Tablet**: every repair adds a fee for opening and resealing the glued case; a battery
+    problem costs extra.
+- **Urgency** (enum): Normal, Express and Same day, each with a label, a price factor and days until ready.
+- **Customer**: contact details and the jobs they have brought in. The phone number must be 6 to 15 digits.
+- **Technician**: keeps open jobs and refuses a new one when they already have five, or already have that job.
 - **RepairJob**: the item, customer, urgency, price, and whether it is finished and paid.
   Two jobs are equal when they have the same job number.
 - **RepairShop**: owns the lists of jobs, customers and technicians, and does the work on them.
@@ -49,6 +55,7 @@ classDiagram
     class Item {
         <<abstract>>
         +estimate() double
+        +getTypeName() String
     }
     Item <|-- Phone
     Item <|-- Laptop
@@ -82,5 +89,12 @@ requirements. Claude also wrote first versions of the code. While Ilajda was
 unavailable for two days, Claude wrote temporary versions of Item, Phone, Laptop,
 Tablet, Urgency, Customer and Technician so that work could continue, and Claude
 also wrote the first versions of RepairJob, RepairShop, RepairConsole and Main.
-Vojsava ran, tested and read this code. Ilajda's own versions of her classes will
-replace the temporary ones, keeping the same method names.
+Vojsava ran, tested and read this code.
+
+Before working on her part, Ilajda read Vojsava's code and worked out how it fits
+together. She then asked Claude for opinions on how to handle phone screen sizes and
+repair prices, and decided how each of her classes should behave (for example, that
+the screen size is only needed for a screen repair). Claude wrote the final versions
+of Item, Phone, Laptop, Tablet, Urgency, Customer and Technician one class at a time,
+following her decisions. Ilajda reviewed each class, edited it where she wanted,
+committed it herself, and tested the whole program once all the classes were in place.
