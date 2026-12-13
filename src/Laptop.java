@@ -16,4 +16,7 @@ public class Laptop extends Item {
         }
         return price;
     }
+
+    @Override
+    public String getTypeName() { return "Laptop"; }
 }

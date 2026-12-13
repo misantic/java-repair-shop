@@ -45,4 +45,7 @@ public class Phone extends Item {
         }
         return price;
     }
+
+    @Override
+    public String getTypeName() { return "Phone"; }
 }

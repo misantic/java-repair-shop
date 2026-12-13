@@ -18,8 +18,9 @@ public abstract class Item {
     public String getBrand() { return brand; }
     public String getProblem() { return problem; }
 
-    // The item type, used for "income by item type": Phone, Laptop or Tablet
-    public String getTypeName() { return getClass().getSimpleName(); }
+    // The item type, used for "income by item type": Phone, Laptop or Tablet.
+    // Each subclass gives its own name, so renaming a class does not change what is shown.
+    public abstract String getTypeName();
 
     // Returns true if the problem mentions the word, for example "screen" or "battery"
     protected boolean problemMentions(String word) {

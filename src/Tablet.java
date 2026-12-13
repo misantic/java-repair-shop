@@ -16,4 +16,7 @@ public class Tablet extends Item {
         }
         return price;
     }
+
+    @Override
+    public String getTypeName() { return "Tablet"; }
 }
