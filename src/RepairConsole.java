@@ -66,7 +66,12 @@ public class RepairConsole {
             String problem = ask("Problem: ");
             Item item;
             if (type == 1) {
-                item = new Phone(brand, problem);
+                if (Phone.isScreenRepair(problem)) {
+                    double screenInches = askDecimal("Screen size in inches: ", 3, 8);
+                    item = new Phone(brand, problem, screenInches);
+                } else {
+                    item = new Phone(brand, problem);
+                }
             } else if (type == 2) {
                 item = new Laptop(brand, problem);
             } else {
@@ -211,6 +216,22 @@ public class RepairConsole {
                 System.out.println("Please type a number from " + min + " to " + max + ".");
             } catch (NumberFormatException e) {
                 System.out.println("That is not a number. Please type digits only.");
+            }
+        }
+    }
+
+    // Keeps asking until the answer is a number such as 6.1, between min and max
+    private double askDecimal(String question, double min, double max) {
+        while (true) {
+            String answer = ask(question).replace(',', '.');
+            try {
+                double number = Double.parseDouble(answer);
+                if (number >= min && number <= max) {
+                    return number;
+                }
+                System.out.println("Please type a number from " + min + " to " + max + ".");
+            } catch (NumberFormatException e) {
+                System.out.println("That is not a number. Please type something like 6.1");
             }
         }
     }
