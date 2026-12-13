@@ -29,8 +29,7 @@ java -cp out Main
 | 8 | Move time forward by a number of days, so late jobs can be shown |
 | 0 | Quit |
 
-Options 7 and 8 were added to the plan in PROJECT_CARD.md, so jobs can be listed and
-lateness can be shown without real dates (real dates come in Sprint 2).
+Options 7 and 8 are extras that are not in PROJECT_CARD.md. They let us list all jobs and show late jobs without real dates (real dates come in Sprint 2).s
 
 Wrong input, such as a letter where a number belongs, shows a message instead of crashing.
 
