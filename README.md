@@ -77,10 +77,4 @@ classDiagram
 
 ## How we used AI tools
 
-We used Claude (Anthropic) to help plan the project and understand the Sprint 1
-requirements. Claude also wrote first versions of the code. While Ilajda was
-unavailable for two days, Claude wrote temporary versions of Item, Phone, Laptop,
-Tablet, Urgency, Customer and Technician so that work could continue, and Claude
-also wrote the first versions of RepairJob, RepairShop, RepairConsole and Main.
-Vojsava ran, tested and read this code. Ilajda's own versions of her classes will
-replace the temporary ones, keeping the same method names.
+We used Claude (Anthropic) to help plan the project and understand the Sprint 1 requirements. Claude also wrote first versions of the code. Temporary versions of Item, Phone, Laptop, Tablet, Urgency, Customer and Technician were written with Claude's help so that development could continue in parallel; Ilajda's own versions will replace them, keeping the same method names. Claude also wrote the first versions of RepairJob, RepairShop, RepairConsole and Main. Vojsava ran, tested and read this code.
