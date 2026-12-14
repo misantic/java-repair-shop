@@ -1,5 +1,5 @@
-// Temporary version written by Vojsava so work could continue.
-// Ilajda: replace the bodies with yours, but keep the same method names.
+// The item that a customer brings in to be repaired.
+// Each kind of item (Phone, Laptop, Tablet) works out its own estimate.
 public abstract class Item {
     private final String brand;
     private final String problem;
@@ -18,9 +18,20 @@ public abstract class Item {
     public String getBrand() { return brand; }
     public String getProblem() { return problem; }
 
-    // Used for "income by item type" (Phone, Laptop, Tablet)
-    public String getTypeName() { return getClass().getSimpleName(); }
+    // The item type, used for "income by item type": Phone, Laptop or Tablet.
+    // Each subclass gives its own name, so renaming a class does not change what is shown.
+    public abstract String getTypeName();
 
-    // Base repair estimate, before urgency is applied
+    // Returns true if the problem mentions the word, for example "screen" or "battery"
+    protected boolean problemMentions(String word) {
+        return problem.toLowerCase().contains(word.toLowerCase());
+    }
+
+    // The repair price before urgency is applied
     public abstract double estimate();
+
+    @Override
+    public String toString() {
+        return getTypeName() + " " + brand + " (" + problem + ")";
+    }
 }
