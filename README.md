@@ -17,19 +17,20 @@ java -cp out Main
 
 ## Menu
 
-| Option | What it does |
-|--------|--------------|
-| 1 | Take in an item: creates a job, gives an estimate and assigns a technician (for a phone screen repair it also asks the screen size) |
-| 2 | Assign or reassign a job to a technician (a technician refuses a sixth open job) |
-| 3 | Mark a job as finished |
-| 4 | Collect and pay (only possible when the job is finished) |
-| 5 | List jobs that are late |
-| 6 | Show income by item type |
-| 7 | Show all jobs, with the total estimate of items still in the shop |
-| 8 | Move time forward by a number of days, so late jobs can be shown |
-| 0 | Quit |
+| Option | What it does                                                                                                                        |
+|--------|-------------------------------------------------------------------------------------------------------------------------------------|
+| 1      | Take in an item: creates a job, gives an estimate and assigns a technician (for a phone screen repair it also asks the screen size) |
+| 2      | Assign or reassign a job to a technician (a technician refuses a sixth open job)                                                    |
+| 3      | Mark a job as finished                                                                                                              |
+| 4      | Collect and pay (only possible when the job is finished)                                                                            |
+| 5      | List jobs that are late                                                                                                             |
+| 6      | Show income by item type                                                                                                            |
+| 7      | Show all jobs, with the total estimate of items still in the shop                                                                   |
+| 8      | Move time forward by a number of days, so late jobs can be shown                                                                    |
+| 0      | Quit                                                                                                                                |
 
-Options 7 and 8 are extras that are not in PROJECT_CARD.md. They let us list all jobs and show late jobs without real dates (real dates come in Sprint 2).
+Options 7 and 8 are extras that are not in PROJECT_CARD.md. They let us list all jobs and show late jobs without real
+dates (real dates come in Sprint 2).
 
 Wrong input, such as a letter where a number belongs, shows a message instead of crashing.
 
@@ -37,11 +38,11 @@ Wrong input, such as a letter where a number belongs, shows a message instead of
 
 - **Item** (abstract) with **Phone**, **Laptop** and **Tablet**: each works out its own `estimate()`
   and gives its own `getTypeName()`.
-  - **Phone**: a screen repair costs more on a screen of 6.5 inches or more. The screen size is
-    only needed for a screen repair.
-  - **Laptop**: every repair adds a data backup fee; a screen repair costs extra.
-  - **Tablet**: every repair adds a fee for opening and resealing the glued case; a battery
-    problem costs extra.
+    - **Phone**: a screen repair costs more on a screen of 6.5 inches or more. The screen size is
+      only needed for a screen repair.
+    - **Laptop**: every repair adds a data backup fee; a screen repair costs extra.
+    - **Tablet**: every repair adds a fee for opening and resealing the glued case; a battery
+      problem costs extra.
 - **Urgency** (enum): Normal, Express and Same day, each with a label, a price factor and days until ready.
 - **Customer**: contact details and the jobs they have brought in. The phone number must be 6 to 15 digits.
 - **Technician**: keeps open jobs and refuses a new one when they already have five, or already have that job.
@@ -84,4 +85,5 @@ classDiagram
 
 ## How we used AI tools
 
-We used Claude (Anthropic) to help plan the project and understand the Sprint 1 requirements. Claude also wrote first versions of the code. Temporary versions of Item, Phone, Laptop, Tablet, Urgency, Customer and Technician were written with Claude's help so that development could continue in parallel; Ilajda's own versions will replace them, keeping the same method names. Claude also wrote the first versions of RepairJob, RepairShop, RepairConsole and Main. Both ran, tested and read this code.
+We used Claude Code (Anthropic) to help plan the project, understand the Sprint 1 requirements and split the work.
+Claude also wrote first versions of the code then we updated it with all the functionalities.
