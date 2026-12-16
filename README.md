@@ -145,8 +145,8 @@ classDiagram
     RepairShop o-- Technician
     Technician o-- RepairJob
     Customer o-- RepairJob
-    RepairConsole --> RepairShop
-
+        RepairConsole --> RepairShop
+```
 
 ## How we used AI tools
 
