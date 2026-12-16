@@ -54,23 +54,88 @@ Wrong input, such as a letter where a number belongs, shows a message instead of
 classDiagram
     class Item {
         <<abstract>>
-        +estimate() double
+        -String brand
+        -String problem
+        +getBrand() String
+        +getProblem() String
         +getTypeName() String
+        +estimate() double*
     }
-    Item <|-- Phone
-    Item <|-- Laptop
-    Item <|-- Tablet
+    class Phone {
+        +estimate() double
+    }
+    class Laptop {
+        -double BACKUP_FEE
+        +estimate() double
+    }
+    class Tablet {
+        -double CASE_FEE
+        +estimate() double
+    }
     class Urgency {
         <<enumeration>>
         NORMAL
         EXPRESS
         SAME_DAY
+        -double priceFactor
+        -int days
+        +getPriceFactor() double
+        +getDays() int
     }
-    class RepairJob
-    class Customer
-    class Technician
-    class RepairShop
-    class RepairConsole
+    class Customer {
+        -String name
+        -String phone
+        -List~RepairJob~ jobs
+        +getJobs() List~RepairJob~
+        +addJob(RepairJob) void
+    }
+    class Technician {
+        +int MAX_OPEN_JOBS
+        -String name
+        -List~RepairJob~ openJobs
+        +isFull() boolean
+        +addJob(RepairJob) boolean
+        +removeJob(RepairJob) boolean
+    }
+    class RepairJob {
+        -int jobNumber
+        -Item item
+        -Customer customer
+        -Urgency urgency
+        -double price
+        -int daysInShop
+        -boolean finished
+        -boolean paid
+        +addDays(int) void
+        +markFinished() void
+        +markPaid() boolean
+        +isLate() boolean
+        +equals(Object) boolean
+        +hashCode() int
+    }
+    class RepairShop {
+        -List~RepairJob~ jobs
+        -List~Customer~ customers
+        -List~Technician~ technicians
+        -int nextJobNumber
+        +takeIn(Customer, Item, Urgency) RepairJob
+        +assignToAvailable(RepairJob) Technician
+        +assign(RepairJob, Technician) boolean
+        +markFinished(int) boolean
+        +collectAndPay(int) boolean
+        +advanceDays(int) void
+        +lateJobs() List~RepairJob~
+        +incomeByItemType() Map~String,Double~
+        +totalEstimateOfItemsInShop() double
+    }
+    class RepairConsole {
+        -RepairShop shop
+        -Scanner scanner
+        +run() void
+    }
+    Item <|-- Phone
+    Item <|-- Laptop
+    Item <|-- Tablet
     RepairJob --> Item
     RepairJob --> Customer
     RepairJob --> Urgency
@@ -80,7 +145,7 @@ classDiagram
     Technician o-- RepairJob
     Customer o-- RepairJob
     RepairConsole --> RepairShop
-```
+
 
 ## How we used AI tools
 
