@@ -19,7 +19,7 @@ java -cp out Main
 
 | Option | What it does                                                                                                                        |
 |--------|-------------------------------------------------------------------------------------------------------------------------------------|
-| 1      | Take in an item: creates a job, gives an estimate and assigns a technician (for a phone screen repair it also asks the screen size) |
+| 1      | Take in an item: creates a job, gives an estimate and assigns a technician (for a phone screen repair it also asks the screen size, for a laptop whether to back up the data) |
 | 2      | Assign or reassign a job to a technician (a technician refuses a sixth open job)                                                    |
 | 3      | Mark a job as finished                                                                                                              |
 | 4      | Collect and pay (only possible when the job is finished)                                                                            |
@@ -40,7 +40,7 @@ Wrong input, such as a letter where a number belongs, shows a message instead of
   and gives its own `getTypeName()`.
     - **Phone**: a screen repair costs more on a screen of 6.5 inches or more. The screen size is
       only needed for a screen repair.
-    - **Laptop**: every repair adds a data backup fee; a screen repair costs extra.
+    - **Laptop**: the customer can choose a data backup for an extra fee; a screen repair costs extra.
     - **Tablet**: every repair adds a fee for opening and resealing the glued case; a battery
       problem costs extra.
 - **Urgency** (enum): Normal, Express and Same day, each with a label, a price factor and days until ready.
@@ -67,6 +67,8 @@ classDiagram
     }
     class Laptop {
         -double BACKUP_FEE
+        -boolean backup
+        +hasBackup() boolean
         +estimate() double
     }
     class Tablet {

@@ -73,7 +73,8 @@ public class RepairConsole {
                     item = new Phone(brand, problem);
                 }
             } else if (type == 2) {
-                item = new Laptop(brand, problem);
+                boolean backup = askYesNo("Back up the data first? (y/n): ");
+                item = new Laptop(brand, problem, backup);
             } else {
                 item = new Tablet(brand, problem);
             }
@@ -217,6 +218,20 @@ public class RepairConsole {
             } catch (NumberFormatException e) {
                 System.out.println("That is not a number. Please type digits only.");
             }
+        }
+    }
+
+    // Keeps asking until the answer is y or n (yes or no also work)
+    private boolean askYesNo(String question) {
+        while (true) {
+            String answer = ask(question).toLowerCase();
+            if (answer.equals("y") || answer.equals("yes")) {
+                return true;
+            }
+            if (answer.equals("n") || answer.equals("no")) {
+                return false;
+            }
+            System.out.println("Please type y or n.");
         }
     }
 
