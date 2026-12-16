@@ -1,5 +1,9 @@
 // Phone class. A screen repair costs more on a phone with a bigger screen.
 public class Phone extends Item {
+    // A phone screen is 3 to 8 inches. Anything bigger is a tablet.
+    public static final double MIN_SCREEN_INCHES = 3;
+    public static final double MAX_SCREEN_INCHES = 8;
+
     private static final double BASE_PRICE = 30;
     private static final double SCREEN_PRICE = 40;
     private static final double LARGE_SCREEN_EXTRA = 25;
@@ -20,16 +24,11 @@ public class Phone extends Item {
     // For a screen repair, where the screen size changes the price
     public Phone(String brand, String problem, double screenInches) {
         super(brand, problem);
-        if (screenInches < 3 || screenInches > 8) {
-            throw new IllegalArgumentException("Screen size must be between 3 and 8 inches");
+        if (screenInches < MIN_SCREEN_INCHES || screenInches > MAX_SCREEN_INCHES) {
+            throw new IllegalArgumentException("A phone screen must be between "
+                    + MIN_SCREEN_INCHES + " and " + MAX_SCREEN_INCHES + " inches");
         }
         this.screenInches = screenInches;
-    }
-
-    // True when the problem is about the screen. The console uses this to decide
-    // whether to ask for the screen size.
-    public static boolean isScreenRepair(String problem) {
-        return problem != null && problem.toLowerCase().contains("screen");
     }
 
     public double getScreenInches() { return screenInches; }

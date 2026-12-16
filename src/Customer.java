@@ -20,8 +20,6 @@ public class Customer {
 
     public String getName() { return name; }
     public String getPhone() { return phone; }
-
-    // A copy, so nobody outside can change the real list
     public List<RepairJob> getJobs() { return new ArrayList<>(jobs); }
 
     public void addJob(RepairJob job) {

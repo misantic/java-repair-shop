@@ -16,8 +16,6 @@ public class Technician {
     }
 
     public String getName() { return name; }
-
-    // A copy, so nobody outside can change the real list
     public List<RepairJob> getOpenJobs() { return new ArrayList<>(openJobs); }
 
     public boolean isFull() { return openJobs.size() >= MAX_OPEN_JOBS; }

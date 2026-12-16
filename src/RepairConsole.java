@@ -66,8 +66,9 @@ public class RepairConsole {
             String problem = ask("Problem: ");
             Item item;
             if (type == 1) {
-                if (Phone.isScreenRepair(problem)) {
-                    double screenInches = askDecimal("Screen size in inches: ", 3, 8);
+                if (Item.isScreenRepair(problem)) {
+                    double screenInches = askDecimal("Screen size in inches: ",
+                            Phone.MIN_SCREEN_INCHES, Phone.MAX_SCREEN_INCHES);
                     item = new Phone(brand, problem, screenInches);
                 } else {
                     item = new Phone(brand, problem);
@@ -76,7 +77,20 @@ public class RepairConsole {
                 boolean backup = askYesNo("Back up the data first? (y/n): ");
                 item = new Laptop(brand, problem, backup);
             } else {
-                item = new Tablet(brand, problem);
+                if (Item.isScreenRepair(problem)) {
+                    double screenInches = askDecimal("Screen size in inches: ",
+                            Phone.MAX_SCREEN_INCHES, Tablet.MAX_SCREEN_INCHES);
+                    // A screen of exactly 8 inches counts as a phone, not a tablet
+                    while (!Tablet.isValidScreenSize(screenInches)) {
+                        System.out.println("A tablet screen is bigger than " + Phone.MAX_SCREEN_INCHES
+                                + " inches. Up to " + Phone.MAX_SCREEN_INCHES + " inches is a phone.");
+                        screenInches = askDecimal("Screen size in inches: ",
+                                Phone.MAX_SCREEN_INCHES, Tablet.MAX_SCREEN_INCHES);
+                    }
+                    item = new Tablet(brand, problem, screenInches);
+                } else {
+                    item = new Tablet(brand, problem);
+                }
             }
 
             Urgency[] levels = Urgency.values();

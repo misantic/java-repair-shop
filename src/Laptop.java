@@ -6,11 +6,6 @@ public class Laptop extends Item {
 
     private final boolean backup;
 
-    // Without a data backup
-    public Laptop(String brand, String problem) {
-        this(brand, problem, false);
-    }
-
     // backup is true when the customer wants their data backed up before the repair
     public Laptop(String brand, String problem, boolean backup) {
         super(brand, problem);

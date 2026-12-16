@@ -27,6 +27,12 @@ public abstract class Item {
         return problem.toLowerCase().contains(word.toLowerCase());
     }
 
+    // True when the problem is about the screen. Phone and Tablet need the screen size
+    // for a screen repair, and the console uses this to decide whether to ask for it.
+    public static boolean isScreenRepair(String problem) {
+        return problem != null && problem.toLowerCase().contains("screen");
+    }
+
     // The repair price before urgency is applied
     public abstract double estimate();
 
